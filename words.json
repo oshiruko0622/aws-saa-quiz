@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-04-21",
+  "words": [
+    {
+      "id": 1,
+      "importance": 1,
+      "genre": 2,
+      "word": "プレイスメントグループ",
+      "shortDesc": "EC2インスタンスの配置ルールを定義する機能 ◆ パフォーマンス向上や耐障害性の確保が目的 ◆ クラスター・パーティション・スプレッドの3種類がある",
+      "longDesc": "EC2インスタンスを特定の配置ルールに従ってまとめて配置する機能 ◆ ネットワーク速度や耐障害性を最適化したいときに使用する ◆ 追加料金は発生しない",
+      "url": "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/placement-groups.html"
+    },
+    {
+      "id": 2,
+      "importance": 1,
+      "genre": 2,
+      "word": "スプレッドプレイスメントグループ",
+      "shortDesc": "各インスタンスを異なるハードウェア（ラック）に1台ずつ配置 ◆ 同時障害のリスクを軽減する ◆ 正解選択肢",
+      "longDesc": "各インスタンスが独自のラックに配置されハードウェアを共有しない ◆ 1つのAZ内で最大7インスタンスまで ◆ 少数の重要なインスタンスの分離に最適",
+      "url": "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/placement-strategies.html"
+    },
+    {
+      "id": 3,
+      "importance": 1,
+      "genre": 2,
+      "word": "クラスタープレイスメントグループ",
+      "shortDesc": "単一AZ内でインスタンスを物理的に近い距離に配置 ◆ 低レイテンシー・高スループットを実現 ◆ HPC向け",
+      "longDesc": "同じAZ内のインスタンスを密集配置しインスタンス間の通信速度を最大化する ◆ 可用性を犠牲にして通信性能を優先 ◆ 科学計算や機械学習に使用される",
+      "url": "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/placement-strategies.html"
+    },
+    {
+      "id": 4,
+      "importance": 1,
+      "genre": 2,
+      "word": "パーティションプレイスメントグループ",
+      "shortDesc": "インスタンスを論理パーティションに分割して配置 ◆ パーティション間でラックを共有しない ◆ 大規模分散ワークロード向け",
+      "longDesc": "グループをパーティションという論理セグメントに分割する ◆ 各パーティションは独自のラック・ネットワーク・電源を持つ ◆ Hadoop・Cassandra・Kafkaに最適",
+      "url": "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/placement-strategies.html"
+    },
+    {
+      "id": 5,
+      "importance": 3,
+      "genre": 7,
+      "word": "スポットプレイスメントグループ",
+      "shortDesc": "存在しない用語 ◆ プレイスメントグループの種類ではない ◆ ダミー選択肢",
+      "longDesc": "プレイスメントグループにはクラスター・パーティション・スプレッドの3種類のみ存在する ◆ スポットはインスタンスの購入方式である",
+      "url": "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/placement-groups.html"
+    },
+    {
+      "id": 6,
+      "importance": 2,
+      "genre": 3,
+      "word": "EC2",
+      "shortDesc": "Elastic Compute Cloud ◆ AWSの仮想サーバーサービス ◆ 必要に応じてサーバーを起動・停止できる",
+      "longDesc": "AWSが提供する仮想マシンサービス ◆ 物理ハードウェアはAWSが管理しOSやミドルウェアはユーザーが管理する ◆ IaaS型のクラウドサービスである",
+      "url": "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/"
+    },
+    {
+      "id": 7,
+      "importance": 2,
+      "genre": 7,
+      "word": "ラック",
+      "shortDesc": "サーバー等の機器を収容する物理的な棚 ◆ 独自のネットワークと電源を持つ ◆ 障害の影響範囲の単位となる",
+      "longDesc": "データセンター内でサーバーやネットワーク機器を格納する筐体 ◆ プレイスメントグループではラック単位で障害分離を行う",
+      "url": "https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/placement-strategies.html"
+    }
+  ]
+}

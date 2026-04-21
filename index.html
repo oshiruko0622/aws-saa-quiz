@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0e14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>AWS SAA 単語マスター</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0e14;--bg2:#12161f;--card:#181d28;--border:#252b3a;--orange:#e8872a;--orange-l:#f4a854;--teal:#2dd4bf;--red:#f87171;--green:#34d399;--yellow:#fbbf24;--text:#e2e8f0;--text-m:#94a3b8;--text-d:#64748b}
+body{font-family:'M PLUS Rounded 1c',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button,select{font-family:inherit}
+#app{max-width:520px;margin:0 auto;padding-bottom:90px}
+.header{position:sticky;top:0;z-index:100;padding:14px 20px;background:rgba(11,14,20,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#e8872a,#f4a854);display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-weight:900;font-size:14px;color:var(--bg)}
+.logo-text{font-weight:700;font-size:14px;letter-spacing:.5px}
+.logo-sub{font-size:10px;color:var(--text-d)}
+.notif{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:999;padding:11px 22px;border-radius:11px;font-size:12px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:nIn .3s}
+@keyframes nIn{from{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(11,14,20,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:6px 0 max(6px,env(safe-area-inset-bottom))}
+.nb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 12px;border:none;background:none;color:var(--text-d);font-size:9px;font-weight:500;cursor:pointer}
+.nb.on{color:var(--orange)}
+.nb .ic{font-size:20px}
+.hero{text-align:center;padding:32px 20px 24px}
+.hero h1{font-family:Orbitron,sans-serif;font-size:20px;font-weight:900;background:linear-gradient(135deg,#e8872a,#f4a854);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.hero p{font-size:11px;color:var(--text-d)}
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 20px;margin-bottom:18px}
+.sc{padding:12px 6px;background:var(--card);border-radius:11px;text-align:center;border:1px solid var(--border)}
+.sv{font-family:Orbitron,sans-serif;font-weight:900;font-size:18px}
+.sl{font-size:8px;color:var(--text-d);margin-top:2px}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px;margin-bottom:20px}
+.ac{padding:22px 16px;border-radius:14px;border:none;background:var(--card);cursor:pointer;text-align:left;position:relative;overflow:hidden;transition:transform .15s}
+.ac:active{transform:scale(.97)}
+.ac .bar{position:absolute;top:0;left:0;right:0;height:3px}
+.ac .em{font-size:26px;margin-bottom:8px}
+.ac .tt{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.ac .ds{font-size:10px;color:var(--text-d)}
+.sec{padding:0 20px;margin-bottom:10px;font-size:12px;font-weight:700;color:var(--text-m)}
+.fb{padding:10px 20px;display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.fb select{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:11px;cursor:pointer}
+.fc{font-size:10px;color:var(--text-d);align-self:center}
+.imp{margin:0 20px 18px;padding:18px;background:var(--card);border-radius:14px;border:1px solid var(--border)}
+.imp .lb{font-size:11px;color:var(--text-d);margin-bottom:8px}
+.imp input[type=file]{display:none}
+.imp .ib{display:inline-block;padding:9px 18px;border-radius:9px;border:1px dashed var(--border);background:var(--bg2);color:var(--text-m);font-size:11px;cursor:pointer}
+.qq{margin:0 20px 18px;padding:26px 22px;background:var(--card);border-radius:16px;border:1px solid var(--border)}
+.qq .ql{font-size:10px;color:var(--text-d);margin-bottom:8px}
+.qq .qt{font-size:14px;font-weight:500;line-height:1.9}
+.qo{padding:0 20px;display:grid;gap:9px}
+.qb{padding:15px 18px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:13px;font-weight:500;cursor:pointer;text-align:left;transition:all .15s}
+.qb:active{transform:scale(.98)}
+.qb.ok{border-color:var(--green);background:rgba(52,211,153,.1)}
+.qb.ng{border-color:var(--red);background:rgba(248,113,113,.1)}
+.qb .pf{color:var(--text-d);margin-right:9px}
+.qr{text-align:center;padding:22px 20px}
+.qr .msg{font-size:16px;font-weight:800;margin-bottom:6px}
+.qr .det{padding:14px;background:var(--bg2);border-radius:11px;font-size:11px;color:var(--text-m);line-height:1.9;text-align:left;margin-bottom:14px}
+.qr .url{display:block;margin-top:8px;font-size:10px;color:var(--teal);word-break:break-all}
+.bn{padding:13px 36px;border-radius:11px;border:none;background:linear-gradient(135deg,#e8872a,#f4a854);color:var(--bg);font-size:13px;font-weight:800;cursor:pointer}
+.bn:active{transform:scale(.96)}
+.sb{display:inline-block;padding:4px 13px;border-radius:18px;font-size:11px;font-weight:700;background:rgba(232,135,42,.15);color:var(--orange-l)}
+.fcard{margin:0 20px;padding:36px 24px;background:var(--card);border-radius:18px;border:1px solid var(--border);cursor:pointer;min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:box-shadow .3s}
+.fcard.flip{box-shadow:0 0 36px rgba(45,212,191,.08)}
+.fm{font-size:10px;color:var(--text-d);margin-bottom:12px}
+.fw{font-size:22px;font-weight:800}
+.fh{font-size:10px;color:var(--text-d);margin-top:18px}
+.fd{font-size:12px;line-height:1.9;color:var(--text-m)}
+.fl{margin-top:14px;padding:12px;background:var(--bg2);border-radius:9px;font-size:11px;line-height:1.9;color:var(--text-d);width:100%}
+.fu{font-size:10px;color:var(--teal);margin-top:10px;word-break:break-all}
+.fn{display:flex;justify-content:center;gap:12px;margin-top:18px;padding:0 20px}
+.fn button{padding:11px 26px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
+.fn button:active{transform:scale(.96)}
+.fn button:disabled{opacity:.3}
+.pb{height:3px;background:var(--border);border-radius:2px;margin:0 20px 18px}
+.pf2{height:100%;border-radius:2px;background:linear-gradient(135deg,#2dd4bf,#14b8a6);transition:width .3s}
+.wl{padding:0 20px;display:grid;gap:9px}
+.wi{padding:15px 16px;background:var(--card);border-radius:12px;border:1px solid var(--border);cursor:pointer}
+.wi:active{background:#1e2536}
+.wt{display:flex;justify-content:space-between;align-items:center}
+.wlf{display:flex;align-items:center;gap:9px}
+.bi{padding:2px 6px;border-radius:4px;font-size:9px;font-weight:700}
+.bi.h{background:rgba(232,135,42,.2);color:var(--orange-l)}
+.bi.l{background:rgba(100,116,139,.2);color:var(--text-d)}
+.wn{font-size:13px;font-weight:600}
+.bg{padding:2px 7px;border-radius:7px;font-size:8px;font-weight:500;background:rgba(45,212,191,.1);color:var(--teal)}
+.ws{font-size:9px;color:var(--text-d)}
+.wd{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.wd .dc{font-size:11px;line-height:1.9;color:var(--text-m);margin-bottom:8px}
+.wd .lb2{padding:10px;background:var(--bg2);border-radius:8px;font-size:10px;line-height:1.9;color:var(--text-d);margin-bottom:8px}
+.wd .ul{font-size:9px;color:var(--teal);word-break:break-all}
+.bd{margin-top:8px;padding:4px 10px;border-radius:6px;border:1px solid rgba(248,113,113,.3);background:none;color:var(--red);font-size:10px;cursor:pointer}
+.stg{padding:20px}
+.stg h2{font-size:16px;font-weight:800;margin-bottom:18px}
+.stg .row{padding:14px;background:var(--card);border-radius:12px;border:1px solid var(--border);margin-bottom:10px}
+.stg .row .rl{font-size:12px;font-weight:600;margin-bottom:6px}
+.stg .row .rd{font-size:10px;color:var(--text-d);margin-bottom:10px}
+.stg button{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:11px;cursor:pointer;margin-right:8px}
+.stg button:active{transform:scale(.96)}
+.wk{padding:0 20px;margin-bottom:18px}
+.wk .tg{display:flex;flex-wrap:wrap;gap:5px}
+.wk .t{padding:3px 9px;border-radius:14px;font-size:10px;background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2)}
+@media(max-width:400px){.srow{grid-template-columns:repeat(2,1fr)}.fw{font-size:18px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const G={1:"モニタリングとロギング",2:"信頼性とビジネス継続性",3:"デプロイ・プロビジョニング・自動化",4:"セキュリティとコンプライアンス",5:"ネットワークとコンテンツ配信",6:"コストとパフォーマンスの最適化",7:"IT業界の一般用語"};
+const K='saa-quiz-v2';
+let S={words:[],view:'home',quiz:null,qs:{c:0,t:0},qa:false,sa:null,fi:0,ff:false,fg:0,fp:0,ew:null,notif:null};
+
+function load(){const s=localStorage.getItem(K);if(s){try{const p=JSON.parse(s);if(p.words&&p.words.length>0){S.words=p.words;return}}catch(e){}}
+fetch('./words.json').then(r=>r.json()).then(d=>{S.words=d.words.map(w=>({...w,correct:0,wrong:0,lastReview:null}));save();R()}).catch(()=>{})}
+function save(){localStorage.setItem(K,JSON.stringify({words:S.words}))}
+function notify(m,t='info'){S.notif={m,t};R();setTimeout(()=>{S.notif=null;R()},2500)}
+function filt(){return S.words.filter(w=>{if(S.fg&&w.genre!==S.fg)return false;if(S.fp&&w.importance!==S.fp)return false;return true})}
+
+function startQuiz(){const p=filt().length>=4?filt():S.words;if(p.length<4){notify('最低4つの単語が必要です','warn');return}
+S.qs={c:0,t:0};S.view='quiz';nxtQ(p)}
+function nxtQ(p){p=p||(S.quiz&&S.quiz.fp)||S.words;const sr=[...p].sort((a,b)=>((b.wrong||0)-(b.correct||0)+(b.lastReview?0:5))-((a.wrong||0)-(a.correct||0)+(a.lastReview?0:5)));
+const tg=sr[Math.floor(Math.random()*Math.min(sr.length,Math.max(4,Math.ceil(sr.length*.6))))];
+const ot=p.filter(w=>w.id!==tg.id).sort(()=>Math.random()-.5).slice(0,3);
+const op=[tg,...ot].sort(()=>Math.random()-.5);S.quiz={tg,op,fp:p};S.qa=false;S.sa=null;R()}
+function ansQ(s){if(S.qa)return;S.sa=s.id;S.qa=true;const ok=s.id===S.quiz.tg.id;S.qs.t++;if(ok)S.qs.c++;
+const t=S.words.find(w=>w.id===S.quiz.tg.id);if(t){if(ok)t.correct=(t.correct||0)+1;else t.wrong=(t.wrong||0)+1;t.lastReview=Date.now()}save();R()}
+
+function startFlash(){const p=filt().length>0?filt():S.words;if(!p.length){notify('単語がありません','warn');return}S.fi=0;S.ff=false;S.view='flash';R()}
+
+function impJSON(file){const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);const nw=d.words||d;const ex=new Set(S.words.map(w=>w.word));const mx=S.words.reduce((m,w)=>Math.max(m,w.id||0),0);let a=0;
+nw.forEach((w,i)=>{if(!ex.has(w.word)){S.words.push({...w,id:mx+i+1,correct:0,wrong:0,lastReview:null});a++}});save();
+notify(a>0?a+'件追加しました！':'新しい単語はありません',a>0?'ok':'warn');R()}catch(err){notify('読み込み失敗','warn')}};r.readAsText(file)}
+
+function expTSV(){const h="重要度\tジャンル\t単語\t簡単な解説\t詳しい解説\t参考URL\n";
+const rows=S.words.map(w=>`${w.importance}\t${w.genre}\t${w.word}\t${(w.shortDesc||'').replace(/\n/g,' ')}\t${(w.longDesc||'').replace(/\n/g,' ')}\t${w.url||''}`).join("\n");
+const b=new Blob([h+rows],{type:'text/tab-separated-values'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='aws_words.tsv';a.click();notify('TSVダウンロード完了','ok')}
+
+function expJSON(){const d={version:"1.0",lastUpdated:new Date().toISOString().slice(0,10),words:S.words.map(w=>({id:w.id,importance:w.importance,genre:w.genre,word:w.word,shortDesc:w.shortDesc,longDesc:w.longDesc,url:w.url||''}))};
+const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='words.json';a.click();notify('JSONダウンロード完了','ok')}
+
+function delW(id){S.words=S.words.filter(w=>w.id!==id);S.ew=null;save();notify('削除しました');R()}
+
+function $(tag,attr,...ch){const el=document.createElement(tag);if(attr)Object.entries(attr).forEach(([k,v])=>{if(k==='style'&&typeof v==='object')Object.assign(el.style,v);else if(k.startsWith('on'))el.addEventListener(k.slice(2).toLowerCase(),v);else if(k==='cls')el.className=v;else el.setAttribute(k,v)});
+ch.flat(9).forEach(c=>{if(c!=null)el.appendChild(typeof c==='string'?document.createTextNode(c):c)});return el}
+
+function desc(t){return(t||'').split('◆').map(s=>s.trim()).filter(Boolean)}
+function rDesc(t){return desc(t).map((s,i,a)=>{const sp=document.createElement('span');sp.textContent=s;if(i<a.length-1)sp.appendChild(document.createElement('br'));return sp})}
+
+function R(){
+const app=document.getElementById('app');app.innerHTML='';
+
+// Notif
+if(S.notif){const bg=S.notif.t==='ok'?'var(--green)':S.notif.t==='warn'?'var(--yellow)':'var(--orange)';
+const col=S.notif.t==='warn'?'var(--bg)':'#fff';app.appendChild($('div',{cls:'notif',style:{background:bg,color:col}},S.notif.m))}
+
+// Header
+app.appendChild($('div',{cls:'header',onClick:()=>{S.view='home';R()}},$('div',{cls:'logo-icon'},'Q'),$('div',{},$('div',{cls:'logo-text'},'AWS SAA Quiz'),$('div',{cls:'logo-sub'},S.words.length+' 単語'))));
+
+if(S.view==='home')rHome(app);
+else if(S.view==='quiz')rQuiz(app);
+else if(S.view==='flash')rFlash(app);
+else if(S.view==='list')rList(app);
+else if(S.view==='settings')rSet(app);
+
+// Bottom nav
+const nv=$('div',{cls:'bnav'});
+[['🏠','ホーム','home'],['🧠','クイズ','quiz_s'],['🃏','カード','flash_s'],['📋','一覧','list'],['⚙️','設定','settings']].forEach(([ic,lb,tg])=>{
+const act=(tg==='quiz_s'&&S.view==='quiz')||(tg==='flash_s'&&S.view==='flash')||S.view===tg;
+nv.appendChild($('button',{cls:'nb'+(act?' on':''),onClick:()=>{if(tg==='quiz_s')startQuiz();else if(tg==='flash_s')startFlash();else{S.view=tg;R()}}},$('span',{cls:'ic'},ic),lb))});
+app.appendChild(nv)}
+
+function rHome(app){
+const tc=S.words.reduce((s,w)=>s+(w.correct||0),0),tw2=S.words.reduce((s,w)=>s+(w.wrong||0),0),ta=tc+tw2;
+const acc=ta>0?Math.round(tc/ta*100):0,unr=S.words.filter(w=>!w.lastReview).length;
+const weak=[...S.words].filter(w=>(w.wrong||0)>0).sort((a,b)=>((b.wrong||0)-(b.correct||0))-((a.wrong||0)-(a.correct||0))).slice(0,5);
+
+app.appendChild($('div',{cls:'hero'},$('h1',{},'AWS SAA 単語マスター'),$('p',{},'問題から単語を抽出 → クイズで効率的に暗記')));
+
+// Stats
+const sr=$('div',{cls:'srow'});
+[[S.words.length,'登録数','var(--orange)'],[acc+'%','正答率','var(--green)'],[ta,'回答数','var(--teal)'],[unr,'未学習','var(--yellow)']].forEach(([v,l,c])=>{
+sr.appendChild($('div',{cls:'sc'},$('div',{cls:'sv',style:{color:c}},String(v)),$('div',{cls:'sl'},l)))});
+app.appendChild(sr);
+
+// Weak words
+if(weak.length>0){const wk=$('div',{cls:'wk'},$('div',{cls:'sec',style:{padding:0,marginBottom:'6px'}},'📌 苦手な単語'));
+const tg=$('div',{cls:'tg'});weak.forEach(w=>tg.appendChild($('span',{cls:'t'},w.word+' ('+(w.wrong||0)+'回✗)')));
+wk.appendChild(tg);app.appendChild(wk)}
+
+// Actions
+const ag=$('div',{cls:'ag'});
+[['🧠','クイズ','4択で出題',startQuiz,'linear-gradient(135deg,#e8872a,#f4a854)'],
+['🃏','フラッシュカード','めくって復習',startFlash,'linear-gradient(135deg,#2dd4bf,#14b8a6)'],
+['📋','単語一覧','登録済み確認',()=>{S.view='list';R()},'linear-gradient(135deg,#64748b,#94a3b8)'],
+['📥','エクスポート','TSVダウンロード',expTSV,'linear-gradient(135deg,#f87171,#e17055)']
+].forEach(([em,tt,ds,fn,gr])=>{const c=$('button',{cls:'ac',onClick:fn});c.appendChild($('div',{cls:'bar',style:{background:gr}}));
+c.appendChild($('div',{cls:'em'},em));c.appendChild($('div',{cls:'tt'},tt));c.appendChild($('div',{cls:'ds'},ds));ag.appendChild(c)});
+app.appendChild(ag);
+
+// Filter
+app.appendChild($('div',{cls:'sec'},'🔍 フィルタ（クイズ・カードに反映）'));
+const fb=$('div',{cls:'fb'});
+const sg=$('select',{onChange:e=>{S.fg=+e.target.value;R()}});sg.appendChild($('option',{value:'0'},'全ジャンル'));
+Object.entries(G).forEach(([k,v])=>{const o=$('option',{value:k},v);if(+k===S.fg)o.selected=true;sg.appendChild(o)});fb.appendChild(sg);
+const si=$('select',{onChange:e=>{S.fp=+e.target.value;R()}});si.appendChild($('option',{value:'0'},'全重要度'));
+[1,2,3,4,5].forEach(n=>{const o=$('option',{value:String(n)},'重要度 '+n);if(n===S.fp)o.selected=true;si.appendChild(o)});fb.appendChild(si);
+fb.appendChild($('span',{cls:'fc'},'対象: '+filt().length+'件'));app.appendChild(fb);
+
+// Import
+const im=$('div',{cls:'imp'},$('div',{cls:'lb'},'📂 JSONファイルから単語を追加'));
+const inp=$('input',{type:'file',id:'jf',accept:'.json',onChange:e=>{if(e.target.files[0])impJSON(e.target.files[0])}});
+im.appendChild(inp);im.appendChild($('label',{cls:'ib',for:'jf'},'JSONファイルを選択'));app.appendChild(im)}
+
+function rQuiz(app){
+if(!S.quiz)return;
+const q=S.quiz;
+
+// Score
+const tb=$('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'16px 20px'}});
+tb.appendChild($('button',{cls:'nb',style:{flexDirection:'row',gap:'4px',padding:'6px 14px',border:'1px solid var(--border)',borderRadius:'8px'},onClick:()=>{S.view='home';R()}},'← ホーム'));
+tb.appendChild($('span',{cls:'sb'},S.qs.c+' / '+S.qs.t+' 正解'));app.appendChild(tb);
+
+// Question
+const qq=$('div',{cls:'qq'});qq.appendChild($('div',{cls:'ql'},'この説明に当てはまる単語は？'));
+const qt=$('div',{cls:'qt'});rDesc(q.tg.shortDesc).forEach(s=>qt.appendChild(s));qq.appendChild(qt);app.appendChild(qq);
+
+// Options
+const qo=$('div',{cls:'qo'});
+q.op.forEach((o,i)=>{let cls='qb';if(S.qa){if(o.id===q.tg.id)cls+=' ok';else if(o.id===S.sa&&o.id!==q.tg.id)cls+=' ng'}
+const b=$('button',{cls,onClick:()=>ansQ(o)},$('span',{cls:'pf'},String.fromCharCode(65+i)+'.'),' '+o.word);qo.appendChild(b)});
+app.appendChild(qo);
+
+// Result
+if(S.qa){const qr=$('div',{cls:'qr'});const ok=S.sa===q.tg.id;
+qr.appendChild($('div',{cls:'msg',style:{color:ok?'var(--green)':'var(--red)'}},ok?'✅ 正解！':'❌ 不正解… 答え: '+q.tg.word));
+if(!ok){const det=$('div',{cls:'det'});rDesc(q.tg.longDesc).forEach(s=>det.appendChild(s));
+if(q.tg.url){const a=$('a',{cls:'url',href:q.tg.url,target:'_blank'},'📎 '+q.tg.url);det.appendChild(a)}
+qr.appendChild(det)}
+qr.appendChild($('button',{cls:'bn',onClick:()=>nxtQ()},'次の問題 →'));app.appendChild(qr)}}
+
+function rFlash(app){
+const pool=filt().length>0?filt():S.words;if(!pool.length)return;
+const w=pool[S.fi]||pool[0];
+
+// Progress
+const tb=$('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'16px 20px'}});
+tb.appendChild($('button',{cls:'nb',style:{flexDirection:'row',gap:'4px',padding:'6px 14px',border:'1px solid var(--border)',borderRadius:'8px'},onClick:()=>{S.view='home';R()}},'← ホーム'));
+tb.appendChild($('span',{style:{fontSize:'12px',color:'var(--text-d)'}},(S.fi+1)+' / '+pool.length));app.appendChild(tb);
+
+const pb=$('div',{cls:'pb'});pb.appendChild($('div',{cls:'pf2',style:{width:(S.fi+1)/pool.length*100+'%'}}));app.appendChild(pb);
+
+// Card
+const fc=$('div',{cls:'fcard'+(S.ff?' flip':''),onClick:()=>{S.ff=!S.ff;R()}});
+if(!S.ff){fc.appendChild($('div',{cls:'fm'},'重要度 '+'★'.repeat(w.importance)+' | '+(G[w.genre]||'')));
+fc.appendChild($('div',{cls:'fw'},w.word));fc.appendChild($('div',{cls:'fh'},'タップして解説を表示'))}
+else{fc.appendChild($('div',{cls:'fw',style:{fontSize:'16px',color:'var(--teal)',marginBottom:'14px'}},w.word));
+const fd=$('div',{cls:'fd'});rDesc(w.shortDesc).forEach(s=>fd.appendChild(s));fc.appendChild(fd);
+const fl=$('div',{cls:'fl'});rDesc(w.longDesc).forEach(s=>fl.appendChild(s));fc.appendChild(fl);
+if(w.url)fc.appendChild($('a',{cls:'fu',href:w.url,target:'_blank',onClick:e=>e.stopPropagation()},'📎 '+w.url))}
+app.appendChild(fc);
+
+// Nav
+const fn=$('div',{cls:'fn'});
+const bp=$('button',{onClick:()=>{S.fi=Math.max(0,S.fi-1);S.ff=false;R()}},'← 前');if(S.fi===0)bp.disabled=true;fn.appendChild(bp);
+const bn2=$('button',{onClick:()=>{S.fi=Math.min(pool.length-1,S.fi+1);S.ff=false;R()}},'次 →');if(S.fi>=pool.length-1)bn2.disabled=true;fn.appendChild(bn2);
+app.appendChild(fn)}
+
+function rList(app){
+app.appendChild($('div',{style:{padding:'16px 20px'}},$('button',{cls:'nb',style:{flexDirection:'row',gap:'4px',padding:'6px 14px',border:'1px solid var(--border)',borderRadius:'8px'},onClick:()=>{S.view='home';R()}},'← ホーム')));
+
+const fb=$('div',{cls:'fb'});
+const sg=$('select',{onChange:e=>{S.fg=+e.target.value;R()}});sg.appendChild($('option',{value:'0'},'全ジャンル'));
+Object.entries(G).forEach(([k,v])=>{const o=$('option',{value:k},v);if(+k===S.fg)o.selected=true;sg.appendChild(o)});fb.appendChild(sg);
+const si=$('select',{onChange:e=>{S.fp=+e.target.value;R()}});si.appendChild($('option',{value:'0'},'全重要度'));
+[1,2,3,4,5].forEach(n=>{const o=$('option',{value:String(n)},'重要度 '+n);if(n===S.fp)o.selected=true;si.appendChild(o)});fb.appendChild(si);
+fb.appendChild($('span',{cls:'fc'},filt().length+'件'));app.appendChild(fb);
+
+const wl=$('div',{cls:'wl'});
+filt().forEach(w=>{
+const wi=$('div',{cls:'wi',onClick:()=>{S.ew=S.ew===w.id?null:w.id;R()}});
+const wt=$('div',{cls:'wt'});
+const wlf=$('div',{cls:'wlf'});wlf.appendChild($('span',{cls:'bi '+(w.importance<=2?'h':'l')},'★'+w.importance));
+wlf.appendChild($('span',{cls:'wn'},w.word));wt.appendChild(wlf);
+const wr=$('div',{style:{display:'flex',alignItems:'center',gap:'6px'}});
+wr.appendChild($('span',{cls:'bg'},G[w.genre]||''));
+if((w.correct||0)+(w.wrong||0)>0)wr.appendChild($('span',{cls:'ws'},'✅'+(w.correct||0)+' ❌'+(w.wrong||0)));
+wt.appendChild(wr);wi.appendChild(wt);
+
+if(S.ew===w.id){const wd=$('div',{cls:'wd'});
+const dc=$('div',{cls:'dc'});rDesc(w.shortDesc).forEach(s=>dc.appendChild(s));wd.appendChild(dc);
+const lb=$('div',{cls:'lb2'});rDesc(w.longDesc).forEach(s=>lb.appendChild(s));wd.appendChild(lb);
+if(w.url)wd.appendChild($('a',{cls:'ul',href:w.url,target:'_blank'},'📎 '+w.url));
+wd.appendChild($('button',{cls:'bd',onClick:e=>{e.stopPropagation();delW(w.id)}},'削除'));wi.appendChild(wd)}
+wl.appendChild(wi)});
+app.appendChild(wl);
+if(filt().length===0)app.appendChild($('div',{style:{textAlign:'center',padding:'50px 20px',color:'var(--text-d)'}},'該当する単語がありません'))}
+
+function rSet(app){
+const s=$('div',{cls:'stg'});s.appendChild($('h2',{},'⚙️ 設定'));
+
+const r1=$('div',{cls:'row'});r1.appendChild($('div',{cls:'rl'},'📂 データ管理'));r1.appendChild($('div',{cls:'rd'},'単語データのインポート・エクスポート'));
+const inp=$('input',{type:'file',id:'jf2',accept:'.json',onChange:e=>{if(e.target.files[0])impJSON(e.target.files[0])}});r1.appendChild(inp);
+r1.appendChild($('button',{onClick:()=>document.getElementById('jf2').click()},'📥 JSON読込'));
+r1.appendChild($('button',{onClick:expJSON},'📤 JSON保存'));
+r1.appendChild($('button',{onClick:expTSV},'📤 TSV保存'));s.appendChild(r1);
+
+const r2=$('div',{cls:'row'});r2.appendChild($('div',{cls:'rl'},'🔄 学習記録リセット'));r2.appendChild($('div',{cls:'rd'},'正解・不正解の回数をすべてリセットします'));
+r2.appendChild($('button',{style:{borderColor:'rgba(248,113,113,.3)',color:'var(--red)'},onClick:()=>{S.words.forEach(w=>{w.correct=0;w.wrong=0;w.lastReview=null});save();notify('記録をリセットしました');R()}},'リセット'));s.appendChild(r2);
+
+const r3=$('div',{cls:'row'});r3.appendChild($('div',{cls:'rl'},'🗑️ 全データ削除'));r3.appendChild($('div',{cls:'rd'},'すべての単語と記録を削除します'));
+r3.appendChild($('button',{style:{borderColor:'rgba(248,113,113,.3)',color:'var(--red)'},onClick:()=>{if(confirm('本当にすべて削除しますか？')){S.words=[];save();notify('全データを削除しました');R()}}},'全削除'));s.appendChild(r3);
+
+const r4=$('div',{cls:'row'});r4.appendChild($('div',{cls:'rl'},'📱 使い方'));r4.appendChild($('div',{cls:'rd'},'1. Claudeのチャットで問題文を送信\n2. 出力されたJSONをダウンロード\n3. このアプリの設定→JSON読込で追加\n4. クイズ・フラッシュカードで復習'));s.appendChild(r4);
+
+app.appendChild(s)}
+
+// Init
+load();R();
+
+// Register Service Worker
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
